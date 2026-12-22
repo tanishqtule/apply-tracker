@@ -1,0 +1,10 @@
+{
+  "name": "apply-tracker",
+  "version": "1.0.0",
+  "description": "Track applications: deadlines in IST, document checklists, calendar export",
+  "license": "MIT",
+  "author": "Tanishq",
+  "private": true,
+  "scripts": { "test": "node --test", "check": "node --check tracker.js && node --check app.js" },
+  "devDependencies": { "playwright": "^1.63.0" }
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Applications: deadlines, documents and status in one place</title>
+  <meta name="description" content="Track university, job and scholarship applications: deadlines converted from any time zone to IST, document checklists, and calendar export.">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Applications</h1>
+    <div class="tools">
+      <button type="button" id="add" class="primary">Add application</button>
+      <button type="button" id="ics">Add deadlines to calendar</button>
+      <details class="more">
+        <summary>More</summary>
+        <div class="menu">
+          <button type="button" id="csv">Download as spreadsheet (CSV)</button>
+          <button type="button" id="backup">Save a backup file</button>
+          <label class="file">Load a backup file<input type="file" id="restore" accept="application/json"></label>
+          <button type="button" id="sample">Load sample applications</button>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <main>
+    <section class="next" aria-labelledby="next-h">
+      <h2 id="next-h">Next deadlines <span class="tz">in Indian time</span></h2>
+      <ol id="next"></ol>
+    </section>
+
+    <section aria-label="Applications by status">
+      <div class="filters" role="group" aria-label="Show">
+        <button type="button" data-kind="all" aria-pressed="true">All</button>
+      </div>
+      <div class="board" id="board"></div>
+    </section>
+  </main>
+
+  <dialog id="editor" aria-labelledby="ed-title">
+    <form method="dialog" id="ed-form" novalidate>
+      <h2 id="ed-title">Application</h2>
+      <div class="grid">
+        <label class="wide">Name <input name="name" required placeholder="University, company or scholarship"></label>
+        <label class="wide">Programme or role <input name="detail" placeholder="e.g. BSc Computer Engineering"></label>
+        <label>Type <select name="kind"></select></label>
+        <label>Status <select name="status"></select></label>
+        <label>Deadline date <input name="date" type="date"></label>
+        <label>Time <input name="time" type="time" value="23:59"></label>
+        <label class="wide">Deadline is in <select name="tz"></select><small id="ed-ist"></small></label>
+        <label class="wide">Link <input name="link" type="url" placeholder="https://"></label>
+        <label>Fee <input name="fee" inputmode="decimal"></label>
+        <label>Currency <select name="currency"><option>INR</option><option>EUR</option><option>GBP</option><option>USD</option></select></label>
+        <label class="wide" id="tpl-row">Start the checklist from <select name="template"></select></label>
+      </div>
+      <fieldset>
+        <legend>Documents</legend>
+        <ul id="docs"></ul>
+        <div class="add-doc"><input id="new-doc" placeholder="Add a document"><button type="button" id="add-doc">Add</button></div>
+      </fieldset>
+      <label class="wide">Notes <textarea name="notes" rows="3"></textarea></label>
+      <p class="error" id="ed-error" role="alert"></p>
+      <div class="ed-actions">
+        <button type="button" id="delete" class="danger">Delete</button>
+        <span class="spacer"></span>
+        <button type="button" id="cancel">Cancel</button>
+        <button type="submit" class="primary" id="save">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer>
+    <p>Everything is stored in this browser only; use <em>Save a backup file</em> to keep a copy. Checklists are suggestions: always follow each institution's official requirements.</p>
+    <p>A project by Tanishq; most of the code was written with Claude (Anthropic). MIT licensed.</p>
+  </footer>
+
+  <script src="tracker.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
